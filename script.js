@@ -16,7 +16,7 @@ buttons.forEach((button) => {
     button.addEventListener("click", () => {
         const playerChoice = button.id;
         playRound(playerChoice, getComputerChoice());
-        if (playerScore === 5 || computerScore === 5) {
+        if (playerScore == 5 || computerScore == 5) {
             endGame();
         }
 
@@ -27,7 +27,7 @@ function endGame(){
     newGame.textContent = "Start New Game!";
     if (playerScore == 5) {
         gameOver.textContent = `You win! After ${rounds} games, you've won ${playerScore} rounds while the computer has won ${computerScore} rounds.`;
-    } else if (computerScore == 5) {
+    } else {
         gameOver.textContent = `You lose! After ${time} games, you've won ${playerScore} rounds while the computer has won ${computerScore} rounds.`;
     }
     scoreboard.appendChild(gameOver);
