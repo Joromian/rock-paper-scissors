@@ -1,0 +1,13 @@
+#gameButtons {
+    display: flex;
+    flex-direction: row;
+}
+button {
+    margin: 3px;
+    padding: 2px;
+    align-items: center;
+    font-size: large;
+    display: flex;
+    flex-direction: column;
+}
+

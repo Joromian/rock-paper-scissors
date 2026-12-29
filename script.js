@@ -1,6 +1,7 @@
 let playerScore = 0;
 let computerScore = 0;
 let rounds = 0;
+
 const buttons = document.querySelectorAll("button");
 const results = document.querySelector("#results");
 const playerTotal = document.querySelector("#playerTotal");
@@ -16,19 +17,19 @@ buttons.forEach((button) => {
     button.addEventListener("click", () => {
         const playerChoice = button.id;
         playRound(playerChoice, getComputerChoice());
-        if (playerScore == 5 || computerScore == 5) {
+        if ((computerScore == 5) || (playerScore == 5)) {
             endGame();
         }
-
 });
 });
 //playGame(parseInt(prompt("How many rounds would you like to play?", 5)));
 function endGame(){
     newGame.textContent = "Start New Game!";
+
     if (playerScore == 5) {
         gameOver.textContent = `You win! After ${rounds} games, you've won ${playerScore} rounds while the computer has won ${computerScore} rounds.`;
-    } else {
-        gameOver.textContent = `You lose! After ${time} games, you've won ${playerScore} rounds while the computer has won ${computerScore} rounds.`;
+    } else if (computerScore == 5) {
+        gameOver.textContent = `You lose! After ${rounds} games, you've won ${playerScore} rounds while the computer has won ${computerScore} rounds.`;
     }
     scoreboard.appendChild(gameOver);
     scoreboard.appendChild(newGame);
